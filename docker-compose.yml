@@ -20,23 +20,23 @@ services:
       timeout: 5s
       retries: 5
 
-  app:
-    build:
-      context: .
-      target: development
-    container_name: free_ticket_app
-    restart: unless-stopped
-    env_file: .env
-    environment:
-      DB_HOST: postgres
-    ports:
-      - '${PORT:-3000}:3000'
-    volumes:
-      - ./src:/app/src
-    depends_on:
-      postgres:
-        condition: service_healthy
-    command: pnpm start:dev
+  # app:
+  #   build:
+  #     context: .
+  #     target: development
+  #   container_name: free_ticket_app
+  #   restart: unless-stopped
+  #   env_file: .env
+  #   environment:
+  #     DB_HOST: postgres
+  #   ports:
+  #     - '${PORT:-3000}:3000'
+  #   volumes:
+  #     - ./src:/app/src
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #   command: pnpm start:dev
 
 volumes:
   postgres_data:
