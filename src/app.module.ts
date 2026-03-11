@@ -2,8 +2,11 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { dataSourceOptions } from './config/database.config.js';
-import { ReservationsModule } from './reservations/reservations.module';
-import { UsersModule } from './users/users.module';
+import { UsersModule } from './users/users.module.js';
+import { ConcertsModule } from './concerts/concerts.module.js';
+import { ReservationsModule } from './reservations/reservations.module.js';
+import { AdminModule } from './admin/admin.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -24,8 +27,11 @@ import { UsersModule } from './users/users.module';
         logging: config.get<string>('NODE_ENV') !== 'production',
       }),
     }),
-    ReservationsModule,
     UsersModule,
+    ConcertsModule,
+    ReservationsModule,
+    AdminModule,
+    AuthModule,
   ],
 })
 export class AppModule {}
