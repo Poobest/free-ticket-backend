@@ -39,7 +39,7 @@ export class AuthService {
     // addSelect เพื่อดึง passwordHash ที่ select: false
     const user = await this.userRepo
       .createQueryBuilder('user')
-      .addSelect('user.password_hash')
+      .addSelect('user.passwordHash')
       .where('user.email = :email', { email: dto.email })
       .getOne();
 

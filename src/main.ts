@@ -10,13 +10,19 @@ async function bootstrap() {
   app.setGlobalPrefix('api/v1');
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.useGlobalFilters(new HttpExceptionFilter());
-
+  app.enableCors({ origin: 'http://localhost:3001', credentials: true });
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Free Concert Tickets API')
     .setDescription('RESTful API for managing concert reservations')
     .setVersion('1.0')
-    .addBearerAuth({ type: 'http', scheme: 'bearer', bearerFormat: 'JWT' }, 'JWT')
-    .addApiKey({ type: 'apiKey', in: 'header', name: 'x-admin-key' }, 'AdminKey')
+    .addBearerAuth(
+      { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
+      'JWT',
+    )
+    .addApiKey(
+      { type: 'apiKey', in: 'header', name: 'x-admin-key' },
+      'AdminKey',
+    )
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
